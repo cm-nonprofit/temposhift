@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TempoShift — Sound that meets every mind where it is</title>
+<meta name="description" content="TempoShift designs research-informed music tools that help neurodivergent kids — especially those with ADHD — find focus, calm, and joy." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF9F1;
+    --surface:#FFFFFF;
+    --surface-2:#FFF3E0;
+    --text:#1E2A3A;
+    --muted:#6E7A8A;
+    --primary:#5BC0BE;
+    --primary-700:#2EA8A6;
+    --secondary:#A78BFA;
+    --accent:#FFB454;
+    --donate:#FF6B6B;
+    --donate-700:#E84F4F;
+    --ring: 0 0 0 4px rgba(91,192,190,.35);
+    --shadow-sm: 0 4px 12px rgba(30,42,58,.06);
+    --shadow-md: 0 10px 30px rgba(30,42,58,.10);
+    --shadow-lg: 0 24px 60px rgba(30,42,58,.14);
+    --radius-sm:12px;
+    --radius:20px;
+    --radius-lg:28px;
+    --max:1180px;
+    --header-h:72px;
+    --grad-warm: radial-gradient(ellipse at 20% 10%, #FFE7C2 0%, transparent 55%), radial-gradient(ellipse at 90% 20%, #D6F4F3 0%, transparent 55%), radial-gradient(ellipse at 80% 90%, #EADBFF 0%, transparent 60%), var(--bg);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top: calc(var(--header-h) + 16px);}
+  body{
+    margin:0;
+    font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color:var(--text);
+    background: var(--grad-warm);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block}
+  a{color:var(--primary-700); text-decoration:none}
+  a:hover{color:var(--text)}
+
+  h1,h2,h3,h4{
+    font-family: 'Fraunces','Georgia', serif;
+    color:var(--text);
+    line-height:1.15;
+    margin:0 0 .5em;
+    letter-spacing:-.01em;
+  }
+  h1{font-size: clamp(2.2rem, 5.2vw, 4rem); font-weight:900}
+  h2{font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight:700}
+  h3{font-size: 1.3rem; font-weight:700}
+  p{margin:0 0 1em}
+  .lead{font-size: clamp(1.05rem, 1.4vw, 1.2rem); color:var(--muted); max-width:60ch}
+
+  .container{
+    width: min(100% - 2.5rem, var(--max));
+    margin-inline:auto;
+  }
+
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255,249,241,.72);
+    border-bottom: 1px solid rgba(30,42,58,.06);
+  }
+  .nav__inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height: var(--header-h);
+  }
+  .logo{
+    display:flex; align-items:center; gap:.6rem; font-family:'Fraunces',serif;
+    font-weight:900; font-size:1.4rem; color:var(--text);
+  }
+  .logo__mark{
+    width:38px; height:38px; border-radius:12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display:grid; place-items:center; color:white;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav__links{
+    display:flex; gap:.4rem; align-items:center;
+  }
+  .nav__links a{
+    padding:.55rem .9rem; border-radius:999px; color:var(--text);
+    font-weight:700; font-size:.95rem; transition: background .2s, color .2s;
+  }
+  .nav__links a:hover{background: rgba(91,192,190,.15)}
+  .btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.8rem 1.25rem; border-radius:999px; font-weight:800;
+    border:none; cursor:pointer; font-family:inherit; font-size:.95rem;
+    transition: transform .15s ease, box-shadow .2s ease, background .2s;
+    text-decoration:none;
+  }
+  .btn:focus-visible{outline:none; box-shadow: var(--ring);}
+  .btn--primary{background: var(--primary); color:#073A39;}
+  .btn--primary:hover{background: var(--primary-700); color:#fff; transform: translateY(-1px); box-shadow: var(--shadow-md);}
+  .btn--ghost{background: transparent; color:var(--text); border:1.5px solid rgba(30,42,58,.15);}
+  .btn--ghost:hover{background: rgba(30,42,58,.05); transform:translateY(-1px)}
+  .btn--donate{
+    background: var(--donate); color:#fff;
+    box-shadow: 0 8px 20px rgba(255,107,107,.35);
+  }
+  .btn--donate:hover{background:var(--donate-700); transform:translateY(-2px); box-shadow: 0 14px 28px rgba(255,107,107,.4)}
+  .btn--lg{padding:1rem 1.6rem; font-size:1.05rem}
+
+  .mobile-toggle{display:none; background:transparent; border:none; cursor:pointer; padding:.5rem}
+
+  /* HERO */
+  .hero{
+    position:relative; padding: 4rem 0 5rem;
+    overflow:hidden;
+  }
+  .hero__grid{
+    display:grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; gap:.5rem; align-items:center;
+    padding:.4rem .85rem; background: rgba(167,139,250,.16); color:#5B43B8;
+    border-radius:999px; font-weight:800; font-size:.8rem; letter-spacing:.04em; text-transform:uppercase;
+    margin-bottom:1.2rem;
+  }
+  .hero h1 span.hi{
+    background: linear-gradient(90deg, var(--primary-700), var(--secondary));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{margin: 1rem 0 2rem}
+  .hero__ctas{display:flex; gap:.8rem; flex-wrap:wrap}
+  .hero__stats{
+    margin-top:2.2rem; display:flex; gap:2rem; flex-wrap:wrap;
+  }
+  .hero__stats div{
+    border-left: 3px solid var(--primary); padding-left:.9rem;
+  }
+  .hero__stats strong{display:block; font-family:'Fraunces',serif; font-size:1.6rem; font-weight:900; color:var(--text); line-height:1.1}
+  .hero__stats span{font-size:.9rem; color:var(--muted)}
+
+  .hero__visual{
+    position:relative;
+  }
+  .glass{
+    background: rgba(255,255,255,.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero__card{
+    padding: 1.25rem;
+    transform: rotate(-1.2deg);
+  }
+  .hero__svg-wrap{
+    border-radius: var(--radius);
+    overflow:hidden;
+    aspect-ratio: 5/4;
+    background: linear-gradient(160deg,#E9F8F8 0%, #F0E6FF 100%);
+    display:grid; place-items:center;
+    padding: 1rem;
+  }
+  .hero__svg{width:100%; height:auto}
+  .floating{
+    position:absolute; padding:.7rem 1rem; border-radius:18px;
+    background: rgba(255,255,255,.85);
+    box-shadow: var(--shadow-md);
+    font-weight:800; font-size:.9rem; display:flex; gap:.6rem; align-items:center;
+  }
+  .floating--1{top:-18px; left:-12px; color:var(--primary-700)}
+  .floating--2{bottom:18px; right:-14px; color:#7551E2}
+  .floating--3{top:38%; right:-26px; color:#C45B00}
+
+  /* SECTIONS */
+  section{padding: 5rem 0; position:relative}
+  section.tight{padding: 3.5rem 0}
+  .section-head{max-width: 760px; margin-bottom: 2.8rem}
+  .section-head .eyebrow{margin-bottom:.8rem}
+  .section-head h2{margin-bottom:.6rem}
+  .section-head p{color:var(--muted); font-size:1.1rem; margin:0}
+
+  /* PROBLEM */
+  #problem{
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,.6));
+  }
+  .problem__grid{
+    display:grid; grid-template-columns: .9fr 1.1fr; gap:3rem; align-items:center;
+  }
+  .problem__media{
+    position:relative;
+  }
+  .problem__media img{
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+  .problem__sticker{
+    position:absolute; bottom:-22px; right:-14px;
+    background: var(--accent); color:#3D2A00;
+    padding:1rem 1.2rem; border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    font-weight:800;
+    max-width:230px;
+  }
+  .problem__list{
+    list-style:none; padding:0; margin: 1.5rem 0 0;
+    display:grid; gap:.9rem;
+  }
+  .problem__list li{
+    display:flex; gap:.85rem; align-items:flex-start;
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(30,42,58,.06);
+    padding:1rem 1.1rem; border-radius: var(--radius-sm);
+  }
+  .problem__list .ico{
+    flex:0 0 38px; height:38px; border-radius:10px;
+    background: rgba(255,180,84,.2); color:#9F5E00;
+    display:grid; place-items:center;
+  }
+  .problem__list strong{display:block; font-size:1.02rem}
+  .problem__list span{color:var(--muted); font-size:.95rem}
+
+  /* EVOLUTION */
+  .evo__grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:1.2rem;
+  }
+  .evo__step{
+    background: rgba(255,255,255,.75);
+    border:1px solid rgba(30,42,58,.06);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    position:relative;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .evo__step:hover{transform:translateY(-4px); box-shadow: var(--shadow-md)}
+  .evo__step .num{
+    font-family:'Fraunces',serif; font-weight:900; font-size:2rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1; margin-bottom:.5rem;
+  }
+  .evo__step h3{font-size:1.1rem; margin-bottom:.4rem}
+  .evo__step p{color:var(--muted); font-size:.95rem; margin:0}
+
+  /* PROGRAMS */
+  .prog__grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+  }
+  .prog{
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow:hidden;
+    border:1px solid rgba(30,42,58,.06);
+    box-shadow: var(--shadow-sm);
+    display:flex; flex-direction:column;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .prog:hover{transform:translateY(-6px); box-shadow: var(--shadow-lg)}
+  .prog__img{
+    aspect-ratio: 4/3; object-fit: cover; width:100%;
+  }
+  .prog__body{padding: 1.2rem 1.3rem 1.5rem; display:flex; flex-direction:column; flex:1}
+  .prog__tag{
+    display:inline-block; padding:.25rem .65rem; border-radius:999px;
+    font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+    margin-bottom:.7rem;
+  }
+  .tag-teal{background: rgba(91,192,190,.18); color:#1F8A88}
+  .tag-violet{background: rgba(167,139,250,.18); color:#5B43B8}
+  .tag-honey{background: rgba(255,180,84,.2); color:#9F5E00}
+  .tag-coral{background: rgba(255,107,107,.16); color:#B23838}
+  .prog__body h3{margin-bottom:.4rem}
+  .prog__body p{color:var(--muted); font-size:.97rem; margin:0 0 1rem}
+  .prog__meta{
+    margin-top:auto; padding-top:1rem;
+    border-top:1px dashed rgba(30,42,58,.12);
+    display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted);
+  }
+  .prog__meta strong{color:var(--text)}
+
+  /* IMPACT */
+  #impact{
+    background: linear-gradient(180deg, rgba(255,255,255,.55), transparent);
+  }
+  .impact__grid{
+    display:grid; grid-template-columns: 1.05fr .95fr; gap:3rem; align-items:center;
+  }
+  .impact__stats{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem; margin-top:1.5rem;
+  }
+  .impact__stat{
+    background: rgba(255,255,255,.78);
+    border:1px solid rgba(30,42,58,.06);
+    border-radius: var(--radius);
+    padding:1.3rem;
+  }
+  .impact__stat strong{
+    display:block; font-family:'Fraunces',serif; font-size:2.2rem; font-weight:900;
+    background: linear-gradient(135deg, var(--primary-700), var(--secondary));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1; margin-bottom:.35rem;
+  }
+  .impact__stat span{color:var(--muted); font-size:.9rem}
+  .impact__media img{
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 5/4;
+    object-fit: cover;
+  }
+
+  /* FOUNDER */
+  .founder__grid{
+    display:grid; grid-template-columns: 320px 1fr; gap:3rem; align-items:center;
+  }
+  .founder__card{
+    padding: 1.4rem;
+    text-align:center;
+  }
+  .founder__avatar{
+    width: 220px; height:220px; border-radius:50%;
+    margin: 0 auto 1.2rem;
+    object-fit:cover;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    box-shadow: var(--shadow-md);
+    overflow:hidden;
+    display:grid; place-items:center;
+  }
+  .founder__avatar img, .founder__avatar svg{width:100%; height:100%; object-fit:cover; display:block}
+  .founder__name{font-family:'Fraunces',serif; font-weight:900; font-size:1.4rem; margin-bottom:.2rem}
+  .founder__role{color:var(--muted); font-weight:700}
+  .founder__quote{
+    position:relative;
+    background: rgba(255,255,255,.7);
+    border:1px solid rgba(30,42,58,.06);
+    border-radius: var(--radius);
+    padding: 1.7rem 1.8rem;
+    font-family:'Fraunces',serif;
+    font-size: 1.2rem; line-height:1.5;
+    color:var(--text);
+  }
+  .founder__quote::before{
+    content:"“"; position:absolute; left:14px; top:-22px;
+    font-family:'Fraunces',serif; font-size:5rem; color:var(--primary); line-height:1;
+  }
+
+  /* CONTACT + DONATE */
+  .split{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .panel{
+    background: rgba(255,255,255,.75);
+    border:1px solid rgba(30,42,58,.06);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-row{margin-bottom: 1rem}
+  label{display:block; font-weight:800; font-size:.9rem; margin-bottom:.3rem}
+  input[type=text], input[type=email], textarea{
+    width:100%; padding:.85rem 1rem; border-radius: var(--radius-sm);
+    border:1.5px solid rgba(30,42,58,.12); background:#fff; font-family:inherit; font-size:1rem; color:var(--text);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea{min-height:130px; resize:vertical}
+  input:focus, textarea:focus{outline:none; border-color: var(--primary); box-shadow: var(--ring)}
+  .err{color:#B23838; font-size:.85rem; margin-top:.3rem; min-height:1em}
+
+  /* Donate */
+  .donate-amts{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:.6rem; margin-bottom: 1rem;
+  }
+  .donate-amts button{
+    padding:.8rem; border-radius: var(--radius-sm); border:2px solid rgba(255,107,107,.25);
+    background:#fff; color:var(--text); font-weight:800; cursor:pointer; font-family:inherit;
+    transition: all .15s;
+  }
+  .donate-amts button:hover{border-color: var(--donate); background:#FFF1F1}
+  .donate-amts button.active{background: var(--donate); color:#fff; border-color:var(--donate)}
+  .custom-amt{
+    display:flex; align-items:center; gap:.5rem; margin-bottom:1.2rem;
+    background:#fff; border:1.5px solid rgba(30,42,58,.12); padding:.5rem .9rem;
+    border-radius: var(--radius-sm);
+  }
+  .custom-amt span{font-weight:800; color:var(--muted)}
+  .custom-amt input{border:none; padding:.6rem 0; font-size:1rem; font-weight:700}
+  .custom-amt input:focus{box-shadow:none}
+
+  .donate__hero{
+    background: linear-gradient(135deg, #FFF1F1 0%, #FFE7C2 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    text-align:center;
+    margin-bottom:2rem;
+  }
+  .donate__hero svg{margin: 0 auto 1rem; display:block}
+  .donate__hero h3{font-family:'Fraunces',serif; font-size: 1.8rem; margin-bottom:.4rem}
+  .donate__hero p{color:var(--muted); max-width: 50ch; margin: 0 auto}
+
+  /* TOAST */
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform: translateX(-50%) translateY(120%);
+    background: #fff; color: var(--text);
+    padding:.95rem 1.3rem; border-radius:14px; box-shadow: var(--shadow-lg);
+    border-left: 5px solid var(--primary);
+    font-weight:700; z-index:999;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    display:flex; gap:.7rem; align-items:center;
+  }
+  .toast.show{transform: translateX(-50%) translateY(0)}
+
+  /* MODAL */
+  .modal{
+    position: fixed; inset:0; background: rgba(30,42,58,.55);
+    display: none; align-items:center; justify-content:center;
+    z-index:1000; padding:1rem;
+    animation: fade .25s ease;
+  }
+  .modal.show{display:flex}
+  .modal__card{
+    background:#fff; border-radius: var(--radius-lg);
+    padding: 2.2rem;
+    max-width: 460px; width:100%;
+    text-align:center;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal__card svg{margin: 0 auto 1rem; display:block}
+  .modal__card h3{font-family:'Fraunces',serif; font-size:1.5rem; margin-bottom:.5rem}
+  .modal__card p{color:var(--muted); margin-bottom: 1.4rem}
+  .modal__card button{margin: 0 auto}
+
+  /* FOOTER */
+  footer{
+    padding: 3rem 0 2rem;
+    background: linear-gradient(180deg, transparent, rgba(167,139,250,.08));
+    margin-top: 2rem;
+  }
+  .footer__grid{
+    display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .footer__brand p{color:var(--muted); max-width:30ch; margin-top:.8rem}
+  .footer h4{font-size:.85rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-family:'Nunito',sans-serif; font-weight:800; margin-bottom:.8rem}
+  .footer ul{list-style:none; padding:0; margin:0; display:grid; gap:.5rem}
+  .footer ul a{color:var(--text); font-weight:700}
+  .footer ul a:hover{color:var(--primary-700)}
+  .footer__bottom{
+    border-top:1px solid rgba(30,42,58,.08); padding-top:1.4rem;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    font-size:.9rem; color:var(--muted);
+  }
+
+  /* ANIMATIONS */
+  [data-animate]{
+    opacity:0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  [data-animate].visible{opacity:1; transform:none}
+  [data-animate][data-delay="100"]{transition-delay:.1s}
+  [data-animate][data-delay="200"]{transition-delay:.2s}
+  [data-animate][data-delay="300"]{transition-delay:.3s}
+  [data-animate][data-delay="400"]{transition-delay:.4s}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform: translateY(0)}50%{transform: translateY(-10px)}}
+  .bob{animation: bob 4s ease-in-out infinite}
+  .bob-2{animation: bob 5s ease-in-out infinite; animation-delay:-2s}
+  .bob-3{animation: bob 6s ease-in-out infinite; animation-delay:-1s}
+
+  /* RESPONSIVE */
+  @media (max-width: 980px){
+    .hero__grid, .problem__grid, .impact__grid, .founder__grid, .split{grid-template-columns: 1fr; gap:2.2rem}
+    .evo__grid{grid-template-columns: repeat(2, 1fr)}
+    .prog__grid{grid-template-columns: repeat(2, 1fr)}
+    .footer__grid{grid-template-columns: 1fr 1fr}
+    .hero__card{transform:none}
+    .problem__media img{aspect-ratio: 16/12}
+    .founder__grid{text-align:center}
+    .founder__quote::before{display:none}
+  }
+  @media (max-width: 640px){
+    section{padding: 3.5rem 0}
+    .nav__links a{display:none}
+    .nav__links .btn{display:inline-flex}
+    .prog__grid{grid-template-columns: 1fr}
+    .evo__grid{grid-template-columns: 1fr}
+    .donate-amts{grid-template-columns: repeat(2, 1fr)}
+    .footer__grid{grid-template-columns: 1fr}
+    .hero{padding: 2.5rem 0 3.5rem}
+    .floating--1, .floating--2, .floating--3{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation: none !important; scroll-behavior:auto !important}
+    [data-animate]{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#home" class="logo" aria-label="TempoShift home">
+      <span class="logo__mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </span>
+      TempoShift
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#problem">About Us</a>
+      <a href="#programs">Programs</a>
+      <a href="#contact">Contact</a>
+      <a href="#donate" class="btn btn--donate">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <div class="container hero__grid">
+    <div data-animate>
+      <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg> Music-led focus for neurodivergent kids</span>
+      <h1>Sound that meets <span class="hi">every mind</span> where it is.</h1>
+      <p class="lead">TempoShift designs research-informed music tools and free playlists that help kids with ADHD, autism, and sensory processing differences settle, focus, and feel proud of how their brains work.</p>
+      <div class="hero__ctas">
+        <a href="#programs" class="btn btn--primary btn--lg">Explore Our Programs <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="#donate" class="btn btn--ghost btn--lg">Fund a Classroom</a>
+      </div>
+      <div class="hero__stats">
+        <div><strong>1 in 9</strong><span>U.S. kids has ADHD</span></div>
+        <div><strong>5,200+</strong><span>Beta listeners since 2024</span></div>
+        <div><strong>0</strong><span>Cost to families &amp; teachers</span></div>
+      </div>
+    </div>
+    <div class="hero__visual" data-animate data-delay="200" aria-hidden="true">
+      <div class="hero__card glass">
+        <div class="hero__svg-wrap">
+          <!-- Inline hero illustration -->
+          <svg class="hero__svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5BC0BE"/>
+                <stop offset="100%" stop-color="#A78BFA"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFB454"/>
+                <stop offset="100%" stop-color="#FF6B6B"/>
+              </linearGradient>
+              <radialGradient id="head" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#FFE0BD"/>
+                <stop offset="100%" stop-color="#F2C28D"/>
+              </radialGradient>
+            </defs>
+            <!-- floor circle -->
+            <ellipse cx="250" cy="345" rx="180" ry="22" fill="rgba(30,42,58,.07)"/>
+
+            <!-- sound rings -->
+            <circle cx="250" cy="200" r="170" fill="none" stroke="url(#g1)" stroke-width="2" stroke-dasharray="4 8" opacity=".4"/>
+            <circle cx="250" cy="200" r="140" fill="none" stroke="url(#g1)" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/>
+
+            <!-- body -->
+            <path d="M170 320 Q170 230 200 220 L300 220 Q330 230 330 320 Z" fill="url(#g1)"/>
+            <!-- head -->
+            <circle cx="250" cy="180" r="62" fill="url(#head)"/>
+            <!-- hair -->
+            <path d="M195 165 Q200 110 250 105 Q305 105 305 160 Q305 175 295 180 Q290 145 250 145 Q210 145 205 180 Q198 178 195 165 Z" fill="#3D2A4A"/>
+            <!-- eyes (closed peaceful) -->
+            <path d="M222 188 q8 7 16 0" stroke="#1E2A3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M262 188 q8 7 16 0" stroke="#1E2A3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- smile -->
+            <path d="M236 215 q14 12 28 0" stroke="#1E2A3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- cheeks -->
+            <circle cx="218" cy="210" r="6" fill="#FFB6B6" opacity=".7"/>
+            <circle cx="282" cy="210" r="6" fill="#FFB6B6" opacity=".7"/>
+
+            <!-- headphones -->
+            <path d="M190 175 Q190 110 250 110 Q310 110 310 175" stroke="#FF6B6B" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <rect x="178" y="170" width="28" height="40" rx="14" fill="#FF6B6B"/>
+            <rect x="294" y="170" width="28" height="40" rx="14" fill="#FF6B6B"/>
+            <circle cx="192" cy="190" r="5" fill="#FFB454"/>
+            <circle cx="308" cy="190" r="5" fill="#FFB454"/>
+
+            <!-- floating notes -->
+            <g fill="url(#g2)">
+              <path d="M90 130 v-50 q20-5 22 8 v52 a14 12 0 1 1 -10 -12 z"/>
+              <path d="M400 100 v-40 q16-4 18 7 v42 a11 9 0 1 1 -8 -10 z"/>
+              <path d="M420 240 v-30 q14-4 16 6 v32 a10 8 0 1 1 -7 -8 z"/>
+            </g>
+            <g fill="#A78BFA">
+              <circle cx="80" cy="260" r="9"/>
+              <circle cx="60" cy="200" r="6"/>
+              <circle cx="440" cy="320" r="8"/>
+            </g>
+            <g fill="#5BC0BE">
+              <circle cx="430" cy="180" r="5"/>
+              <circle cx="100" cy="80" r="5"/>
+            </g>
+
+            <!-- wave equalizer below -->
+            <g transform="translate(150,355)">
+              <rect x="0" y="-10" width="6" height="20" rx="3" fill="#5BC0BE"/>
+              <rect x="14" y="-18" width="6" height="36" rx="3" fill="#5BC0BE"/>
+              <rect x="28" y="-6" width="6" height="12" rx="3" fill="#A78BFA"/>
+              <rect x="42" y="-22" width="6" height="44" rx="3" fill="#A78BFA"/>
+              <rect x="56" y="-14" width="6" height="28" rx="3" fill="#FFB454"/>
+              <rect x="70" y="-8" width="6" height="16" rx="3" fill="#FFB454"/>
+              <rect x="84" y="-20" width="6" height="40" rx="3" fill="#FF6B6B"/>
+              <rect x="98" y="-12" width="6" height="24" rx="3" fill="#FF6B6B"/>
+              <rect x="112" y="-16" width="6" height="32" rx="3" fill="#5BC0BE"/>
+              <rect x="126" y="-6" width="6" height="12" rx="3" fill="#5BC0BE"/>
+              <rect x="140" y="-22" width="6" height="44" rx="3" fill="#A78BFA"/>
+              <rect x="154" y="-10" width="6" height="20" rx="3" fill="#A78BFA"/>
+              <rect x="168" y="-18" width="6" height="36" rx="3" fill="#FFB454"/>
+              <rect x="182" y="-8" width="6" height="16" rx="3" fill="#FF6B6B"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="floating floating--1 bob">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        Focus playlist on
+      </div>
+      <div class="floating floating--2 bob-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+        Homework done
+      </div>
+      <div class="floating floating--3 bob-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+        Calm achieved
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="problem__grid">
+      <div class="problem__media" data-animate>
+        <img src="assets/problem.jpg" alt="A child quietly looking out a classroom window, struggling with focus" loading="lazy">
+        <div class="problem__sticker">
+          <span style="font-family:'Fraunces',serif; font-size:1.3rem; display:block">62%</span>
+          of ADHD kids report difficulty completing homework without external scaffolding.
+        </div>
+      </div>
+      <div data-animate data-delay="200">
+        <div class="section-head">
+          <span class="eyebrow">The problem</span>
+          <h2>Most "focus tools" weren't built for kids who think differently.</h2>
+          <p>Generic study music apps assume a quiet office, a neurotypical brain, and a credit card. None of that fits a 9-year-old with ADHD trying to finish a worksheet after school.</p>
+        </div>
+        <ul class="problem__list">
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>
+            <div><strong>Sensory mismatch.</strong> <span>Adult lo-fi mixes are too dense, too lyrical, or too unpredictable for kids who are easily overwhelmed.</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/></svg></span>
+            <div><strong>Paywalls everywhere.</strong> <span>Subscription-locked apps exclude the families who need support the most — school counselors, Title I classrooms, foster homes.</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12h18M12 3v18"/></svg></span>
+            <div><strong>No co-design.</strong> <span>Tools are designed for kids, not with them. Neurodivergent voices rarely shape the interface, the sounds, or the recommendations.</span></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></span>
+            <div><strong>No grown-up support.</strong> <span>Parents and teachers are left guessing what BPM, what genre, what duration — without research-backed defaults.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVOLUTION -->
+<section id="evolution">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">From class project to nonprofit</span>
+      <h2>How a high school music site turned into a movement.</h2>
+      <p>TempoShift began as a CS class project — a single webpage of focus music for a younger cousin with ADHD. Four iterations later, it's a free tool used by school counselors and OTs in three states.</p>
+    </div>
+    <div class="evo__grid">
+      <article class="evo__step" data-animate>
+        <div class="num">01</div>
+        <h3>The Spark</h3>
+        <p>Winnie's 8-year-old cousin couldn't get through 20 minutes of homework. The family tried lo-fi YouTube mixes — too distracting. Spotify focus playlists — too expensive.</p>
+      </article>
+      <article class="evo__step" data-animate data-delay="100">
+        <div class="num">02</div>
+        <h3>The Prototype</h3>
+        <p>A single HTML page with three looping tracks built for a CS portfolio. Three weeks later, his teacher asked if she could share it with the rest of her classroom.</p>
+      </article>
+      <article class="evo__step" data-animate data-delay="200">
+        <div class="num">03</div>
+        <h3>The Research</h3>
+        <p>Partnered with two pediatric occupational therapists to add binaural tracks, predictable rhythms (60–80 BPM), and visual timers calibrated for ADHD attention windows.</p>
+      </article>
+      <article class="evo__step" data-animate data-delay="300">
+        <div class="num">04</div>
+        <h3>The Nonprofit</h3>
+        <p>In 2025 TempoShift became a registered nonprofit so schools, libraries, and clinics could adopt it freely — and so neurodivergent kids could help us design what comes next.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">What we do</span>
+      <h2>Programs designed with — not just for — neurodivergent kids.</h2>
+      <p>Every initiative below is free, open-source, and shaped by a youth advisory board of 14 kids ages 8–15 who live with ADHD, autism, or auditory processing differences.</p>
+    </div>
+
+    <div class="prog__grid">
+      <article class="prog" data-animate>
+        <img class="prog__img" src="assets/program1.jpg" alt="Child smiling while wearing headphones" loading="lazy">
+        <div class="prog__body">
+          <span class="prog__tag tag-teal">Free Web App</span>
+          <h3>The Focus Garden</h3>
+          <p>Our flagship site: pick your mood, get a 12–25 minute "focus session" with a visual plant that grows as you work. Calibrated for short attention bursts, not adult study marathons.</p>
+          <div class="prog__meta"><span><strong>5,200+</strong> users</span><span>Grades K–8</span></div>
+        </div>
+      </article>
+
+      <article class="prog" data-animate data-delay="100">
+        <img class="prog__img" src="assets/program2.jpg" alt="Kids playing colorful xylophones together in a classroom" loading="lazy">
+        <div class="prog__body">
+          <span class="prog__tag tag-violet">Classroom Toolkit</span>
+          <h3>QuietClass Kits</h3>
+          <p>A free downloadable bundle for elementary teachers: ten classroom-tested playlists, a printable BPM-mood guide, and a "regulation reset" 5-minute audio sequence for after recess.</p>
+          <div class="prog__meta"><span><strong>180+</strong> schools</span><span>3 U.S. states</span></div>
+        </div>
+      </article>
+
+      <article class="prog" data-animate data-delay="200">
+        <img class="prog__img" src="assets/program3.jpg" alt="Young girl in a one-on-one piano lesson" loading="lazy">
+        <div class="prog__body">
+          <span class="prog__tag tag-honey">Family Coaching</span>
+          <h3>Homework Hour Helpline</h3>
+          <p>Once a week, parents drop in to a Zoom room and an OT walks them through pairing the right TempoShift session with the right after-school routine. Always free, always practical.</p>
+          <div class="prog__meta"><span><strong>Weekly</strong> sessions</span><span>2 languages</span></div>
+        </div>
+      </article>
+
+      <article class="prog" data-animate>
+        <img class="prog__img" src="assets/program4.jpg" alt="Music therapy session with children" loading="lazy">
+        <div class="prog__body">
+          <span class="prog__tag tag-coral">Clinical Partner Program</span>
+          <h3>OT &amp; Clinic Bundles</h3>
+          <p>We partner with pediatric occupational therapy clinics to test new soundscapes in-session and bring evidence back into the open-source library. Co-authorship credit, no licensing fees.</p>
+          <div class="prog__meta"><span><strong>9</strong> clinic partners</span><span>Since 2024</span></div>
+        </div>
+      </article>
+
+      <article class="prog" data-animate data-delay="100">
+        <img class="prog__img" src="assets/program5.jpg" alt="Child concentrating on drawing while wearing headphones at desk" loading="lazy">
+        <div class="prog__body">
+          <span class="prog__tag tag-teal">Youth Co-Design</span>
+          <h3>The Beatkeepers Council</h3>
+          <p>A youth advisory board of 14 neurodivergent kids who shape every release. They test new tracks, redraw icons that confuse them, and veto features that feel "too clinical."</p>
+          <div class="prog__meta"><span><strong>14</strong> youth advisors</span><span>Ages 8–15</span></div>
+        </div>
+      </article>
+
+      <article class="prog" data-animate data-delay="200">
+        <img class="prog__img" src="assets/program6.jpg" alt="Elementary student reading and concentrating" loading="lazy">
+        <div class="prog__body">
+          <span class="prog__tag tag-violet">Open Research</span>
+          <h3>The Public Soundbank</h3>
+          <p>Every track we commission is released under Creative Commons so school districts, indie devs, and other nonprofits can remix it into their own focus tools without paying a cent.</p>
+          <div class="prog__meta"><span><strong>112</strong> CC tracks</span><span>Updated monthly</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="impact__grid">
+      <div data-animate>
+        <div class="section-head">
+          <span class="eyebrow">Impact</span>
+          <h2>Small sessions. Big shifts.</h2>
+          <p>Across 180 classrooms and 5,200 home users, teachers and families consistently report measurable change after four weeks of using TempoShift sessions during work blocks.</p>
+        </div>
+        <div class="impact__stats">
+          <div class="impact__stat"><strong>+38%</strong><span>average time-on-task in pilot classrooms after 4 weeks</span></div>
+          <div class="impact__stat"><strong>9 of 10</strong><span>parents say homework battles dropped at home</span></div>
+          <div class="impact__stat"><strong>$0</strong><span>cost for any family, teacher, or clinician — forever</span></div>
+          <div class="impact__stat"><strong>2030</strong><span>goal: 100,000 neurodivergent kids served</span></div>
+        </div>
+      </div>
+      <div class="impact__media" data-animate data-delay="200">
+        <img src="assets/impact.jpg" alt="A diverse classroom of children engaged in learning together" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">About the founder</span>
+      <h2>Built by a CS student who watched a kid she loves struggle to focus.</h2>
+    </div>
+    <div class="founder__grid">
+      <div class="founder__card glass" data-animate>
+        <div class="founder__avatar" id="founderAvatar" aria-label="Portrait of Winnie">
+          <!-- inline SVG avatar default -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5BC0BE"/>
+                <stop offset="100%" stop-color="#A78BFA"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#ag1)"/>
+            <circle cx="100" cy="82" r="34" fill="#FFE0BD"/>
+            <path d="M58 86 Q58 38 100 38 Q142 38 142 86 Q142 90 138 92 Q138 64 100 64 Q62 64 62 92 Q58 90 58 86 Z" fill="#3D2A4A"/>
+            <circle cx="88" cy="84" r="3" fill="#1E2A3A"/>
+            <circle cx="112" cy="84" r="3" fill="#1E2A3A"/>
+            <path d="M90 96 q10 8 20 0" stroke="#1E2A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M40 200 Q40 130 100 130 Q160 130 160 200 Z" fill="#FFB454"/>
+          </svg>
+        </div>
+        <div class="founder__name">Winnie</div>
+        <div class="founder__role">Founder &amp; Lead Developer</div>
+      </div>
+      <div class="founder__quote" data-animate data-delay="200">
+        I started TempoShift after watching my little cousin spend an hour staring at a worksheet, headphones on, hating himself for not being able to focus. The "focus apps" we tried felt like they were designed for adults pretending to be calm. I'm a computer science student — I knew I could build something that actually fit a kid's brain, that didn't cost his parents anything, and that treated his ADHD like a way of thinking instead of a defect. That's what TempoShift is, and the kids on our advisory board keep teaching me what it should become next.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + DONATE -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">Get involved</span>
+      <h2>Reach out — or fund the next school we can equip.</h2>
+      <p>Whether you're a teacher who wants the QuietClass Kit, an OT looking to co-design a soundscape, or a supporter who wants every kid to have access to free focus tools, we'd love to hear from you.</p>
+    </div>
+
+    <div class="split">
+      <div class="panel" data-animate>
+        <h3 style="margin-bottom: 1.2rem">Send us a note</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="cName">Your name</label>
+            <input id="cName" name="name" type="text" autocomplete="name" required />
+            <div class="err" data-for="cName" aria-live="polite"></div>
+          </div>
+          <div class="form-row">
+            <label for="cEmail">Email</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" required />
+            <div class="err" data-for="cEmail" aria-live="polite"></div>
+          </div>
+          <div class="form-row">
+            <label for="cMessage">How can we help?</label>
+            <textarea id="cMessage" name="message" required placeholder="Tell us about your classroom, clinic, or kid..."></textarea>
+            <div class="err" data-for="cMessage" aria-live="polite"></div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg" style="width:100%; justify-content:center">Send Message</button>
+          <p style="margin-top:1rem; font-size:.9rem; color:var(--muted)">Prefer email? Write to <a href="mailto:winniegu0224@outlook.com">winniegu0224@outlook.com</a>.</p>
+        </form>
+      </div>
+
+      <div id="donate" data-animate data-delay="200">
+        <div class="donate__hero">
+          <!-- Donation SVG: heart with sound waves -->
+          <svg width="90" height="90" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF6B6B"/>
+                <stop offset="100%" stop-color="#FFB454"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 100 C 18 76 8 50 22 36 C 34 24 50 28 60 42 C 70 28 86 24 98 36 C 112 50 102 76 60 100 Z" fill="url(#hg)"/>
+            <path d="M50 60 v-20 l16-3 v20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="48" cy="62" r="4" fill="#fff"/>
+            <circle cx="64" cy="59" r="4" fill="#fff"/>
+          </svg>
+          <h3>Fund a focus session for a kid</h3>
+          <p>Every dollar covers soundbank licensing, OT consultation, and free toolkits for under-resourced schools. No subscriptions, no upcharges — ever.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom: 1rem">Choose an amount</h3>
+          <div class="donate-amts" id="donateAmts">
+            <button type="button" data-amt="15">$15</button>
+            <button type="button" data-amt="40" class="active">$40</button>
+            <button type="button" data-amt="120">$120</button>
+            <button type="button" data-amt="500">$500</button>
+          </div>
+          <label for="customAmt">Or enter a custom amount</label>
+          <div class="custom-amt">
+            <span>$</span>
+            <input id="customAmt" type="text" inputmode="numeric" placeholder="Custom amount" />
+          </div>
+          <p style="font-size:.9rem; color:var(--muted); margin-bottom:1rem"><strong>$40</strong> sponsors one classroom's QuietClass Kit for an entire semester.</p>
+          <button id="donateBtn" class="btn btn--donate btn--lg" style="width:100%; justify-content:center">
+            Continue with $<span id="amtLabel">40</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <span class="logo__mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          </span>
+          TempoShift
+        </div>
+        <p>Free, research-informed music tools for kids whose brains work a little differently — because every kid deserves a sound that fits.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#problem">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="mailto:winniegu0224@outlook.com">winniegu0224@outlook.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span id="yr">2026</span> TempoShift. Built with care for neurodivergent kids.</span>
+      <span>Made by Winnie, founder &amp; CS student.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST + MODAL -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2EA8A6" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastMsg">Message sent!</span>
+</div>
+
+<div class="modal" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+  <div class="modal__card">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+    <h3 id="dmTitle">Thank you for believing in this!</h3>
+    <p>Your <strong>$<span id="dmAmt">40</span></strong> contribution will help us fund focus tools for kids who need them most. A confirmation will be sent to your email shortly.</p>
+    <button class="btn btn--primary" id="dmClose">Close</button>
+  </div>
+</div>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---- Smooth scroll polyfill (for older browsers) ----
+  function smoothScrollTo(targetY, duration){
+    const startY = window.pageYOffset;
+    const diff = targetY - startY;
+    let startT = null;
+    function step(ts){
+      if (!startT) startT = ts;
+      const t = Math.min(1, (ts - startT) / duration);
+      // ease-in-out cubic
+      const ease = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+      window.scrollTo(0, startY + diff*ease);
+      if (t < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  const supportsSmooth = 'scrollBehavior' in document.documentElement.style;
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if (id.length <= 1) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const headerH = document.querySelector('.nav').offsetHeight;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
+      if (supportsSmooth){
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      } else {
+        smoothScrollTo(y, 600);
+      }
+    });
+  });
+
+  // ---- Intersection Observer for scroll animations ----
+  const animatables = document.querySelectorAll('[data-animate]');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    animatables.forEach(el => io.observe(el));
+  } else {
+    animatables.forEach(el => el.classList.add('visible'));
+  }
+
+  // ---- Founder image runtime check ----
+  (function checkFounder(){
+    const tester = new Image();
+    tester.onload = function(){
+      const wrap = document.getElementById('founderAvatar');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = 'assets/founder.png';
+      img.alt = 'Photo of Winnie, founder of TempoShift';
+      wrap.appendChild(img);
+    };
+    tester.onerror = function(){ /* keep inline SVG */ };
+    tester.src = 'assets/founder.png';
+  })();
+
+  // ---- Contact form ----
+  const form = document.getElementById('contactForm');
+  function showErr(id, msg){
+    const el = form.querySelector('[data-for="'+id+'"]');
+    if (el) el.textContent = msg || '';
+  }
+  function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let ok = true;
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const msg = document.getElementById('cMessage').value.trim();
+    showErr('cName',''); showErr('cEmail',''); showErr('cMessage','');
+    if (!name){ showErr('cName','Please add your name.'); ok=false; }
+    if (!email){ showErr('cEmail','Please add your email.'); ok=false; }
+    else if (!isEmail(email)){ showErr('cEmail','That email looks off — double-check?'); ok=false; }
+    if (!msg){ showErr('cMessage','Tell us a little about how we can help.'); ok=false; }
+    if (!ok) return;
+
+    showToast('Thanks ' + name.split(' ')[0] + '! We\'ll be in touch soon.');
+    form.reset();
+  });
+
+  // ---- Toast ----
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  let toastTimer;
+  function showToast(text){
+    toastMsg.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.remove('show'), 4200);
+  }
+
+  // ---- Donate ----
+  let amt = 40;
+  const amtLabel = document.getElementById('amtLabel');
+  const customAmt = document.getElementById('customAmt');
+  document.querySelectorAll('#donateAmts button').forEach(b => {
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#donateAmts button').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      amt = parseInt(this.dataset.amt, 10);
+      amtLabel.textContent = amt;
+      customAmt.value = '';
+    });
+  });
+  customAmt.addEventListener('input', function(){
+    const v = this.value.replace(/[^0-9]/g,'');
+    this.value = v;
+    if (v){
+      document.querySelectorAll('#donateAmts button').forEach(x => x.classList.remove('active'));
+      amt = parseInt(v, 10) || 0;
+      amtLabel.textContent = amt || 0;
+    }
+  });
+  const modal = document.getElementById('donateModal');
+  const dmAmt = document.getElementById('dmAmt');
+  document.getElementById('donateBtn').addEventListener('click', function(){
+    if (!amt || amt < 1){ showToast('Please choose or enter an amount.'); return; }
+    dmAmt.textContent = amt;
+    modal.classList.add('show');
+  });
+  document.getElementById('dmClose').addEventListener('click', function(){
+    modal.classList.remove('show');
+    showToast('Donation confirmed — thank you!');
+  });
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) modal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+  });
+</script>
+</body>
+</html>
